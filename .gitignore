@@ -1,6 +1,8 @@
 # Python
 __pycache__/
 *.pyc
+*.pyo
+.pytest_cache/
 
 # Sanal ortam
 venv/
@@ -8,6 +10,11 @@ venv/
 
 # PyCharm
 .idea/
+.vscode/
+
+# İşletim sistemi
+.DS_Store
+Thumbs.db
 
 # Veri tabanı dosyası yalnızca zip'e konur (yönerge Ek A.7)
 *.db
