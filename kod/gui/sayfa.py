@@ -40,7 +40,7 @@ class Sayfa(ctk.CTkFrame):
         kutu = ctk.CTkFrame(self, fg_color=RENKLER["uyari_zemin"], corner_radius=8,
                             border_width=1, border_color=RENKLER["uyari"])
         kutu.pack(fill="x", padx=28, pady=(10, 0))
-        metin = ("Veri tabanı bağlantısı yok: kod/veritabani.py henüz yazılmadı ya da açılamadı. "
+        metin = ("Veri tabanı bağlantısı yok: kod/modeller/veritabani.py henüz yazılmadı ya da açılamadı. "
                  "Ekranlar görüntülenir ancak kayıt işlemleri yapılamaz.")
         if self.uygulama.baglanti_hatasi:
             metin += f"\nAyrıntı: {self.uygulama.baglanti_hatasi}"

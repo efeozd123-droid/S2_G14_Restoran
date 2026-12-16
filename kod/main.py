@@ -1,7 +1,7 @@
 """Uygulamayı başlatır. PyCharm'da bu dosya çalıştırılır.
 
-VeriTabani sınıfı (kod/veritabani.py) öğrenciler tarafından yazılır. Dosya henüz yoksa veya
-bağlantı açılamazsa arayüz "bağlantısız" modda açılır.
+VeriTabani sınıfı (kod/modeller/veritabani.py) öğrenciler tarafından yazılır. Dosya henüz yoksa
+veya bağlantı açılamazsa arayüz "bağlantısız" modda açılır.
 """
 
 from gui.ana_pencere import AnaPencere
@@ -10,9 +10,9 @@ from gui.ana_pencere import AnaPencere
 def veritabanina_baglan():
     """(vt, hata_metni) döner. Bağlantı yoksa vt None olur."""
     try:
-        from veritabani import VeriTabani
-    except ImportError:
-        return None, None
+        from modeller.veritabani import VeriTabani
+    except ImportError as hata:
+        return None, hata
     try:
         return VeriTabani(), None
     except Exception as hata:

@@ -27,7 +27,7 @@ hâlinde destek" iznini de kaldırır. Bu yüzden:
 
 | Katman | Dosyalar | Claude ne yapabilir |
 |---|---|---|
-| **Back end: OOP iş mantığı** | `kod/modeller/**`, `kod/veritabani.py` | **YASAK.** Kod yazma, tamamlama, refactor, hata ayıklama yok; bu dosyaları açıp düzenleme. |
+| **Back end: OOP iş mantığı** | `kod/modeller/**` (`kod/modeller/veritabani.py` dahil) | **YASAK.** Kod yazma, tamamlama, refactor, hata ayıklama yok; bu dosyaları açıp düzenleme. |
 | **Veri tabanı (SQL, şema)** | `veritabani.sql`, tablo tasarımı, SQL sorgu metinleri | **YASAK.** Tablo, sütun, CREATE/SELECT/INSERT önerme veya yazma yok. |
 | **Sınıf diyagramı, sunum** | `sinif_diyagrami.*`, `sunum.*` | **YASAK.** Öğrenciler hazırlar. |
 | GUI | `kod/gui/**`, `kod/main.py` | Serbest. Tamamen yazılabilir. |
@@ -67,8 +67,8 @@ sınıflarının ve `VeriTabani` sınıfının metotlarını çağırır.
 kod/
   main.py               # uygulamayı başlatır, VeriTabani nesnesini pencereye verir   (GUI)
   requirements.txt      # customtkinter
-  veritabani.py         # VeriTabani sınıfı: tüm SQL burada        (BACK END — YZ yasak)
   modeller/             # iş mantığı sınıfları                     (BACK END — YZ yasak)
+    veritabani.py       # VeriTabani sınıfı: tüm SQL burada        (BACK END — YZ yasak)
   gui/                  # arayüz ekranları                         (YZ serbest)
     ana_pencere.py      # yan menü + içerik alanı; MODULLER listesi ekranları tanımlar
     sayfa.py            # Sayfa taban sınıfı: başlık, açıklama, "bağlantısız" uyarısı
@@ -95,7 +95,7 @@ GUI'nin `VeriTabani` ve model sınıflarından beklediği metotlar. Metot adlar�
 dönüş değerlerini **sınıfın sahibi belirleyip buraya yazar**; ekran bu tabloya göre bağlanır.
 Bir ekran yeni metot gerektirirse Claude ihtiyacı buraya "öneri" olarak ekler, sahibi onaylar ve yazar.
 
-- `kod/main.py` `VeriTabani()` nesnesini **parametresiz** oluşturur. `kod/veritabani.py` yoksa veya
+- `kod/main.py` `modeller.veritabani` içinden `VeriTabani()` nesnesini **parametresiz** oluşturur. Dosya yoksa veya
   bağlantı hata verirse arayüz "bağlantısız" modda açılır. Kurucu farklı olacaksa `main.py` güncellenir.
 - Ekle/güncelle/sil hataları (`ValueError`, `sqlite3.IntegrityError` vb.) back end'de yutulmaz;
   GUI yakalayıp `messagebox` ile anlamlı mesaj gösterir.
