@@ -1,6 +1,6 @@
-"""Ekranlarda tekrar kullanılan arayüz parçaları: tablo, form, bilgi kartı ve mesaj kutuları.
+"""
 
-Bu dosyada iş mantığı ve SQL yoktur; yalnızca görünüm ve kullanıcı etkileşimi vardır.
+ yalnızca görünüm ve kullanıcı etkileşimi var
 """
 
 from tkinter import messagebox, ttk
@@ -92,7 +92,7 @@ class Tablo(ctk.CTkFrame):
             self.agac.insert("", "end", values=degerler, tags=etiket)
 
     def renk_etiketi(self, etiket, yazi_rengi):
-        """Bir etikete sahip satırların yazı rengini ayarlar."""
+
         self.agac.tag_configure(etiket, foreground=yazi_rengi)
 
     def temizle(self):

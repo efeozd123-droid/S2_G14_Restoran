@@ -1,15 +1,13 @@
-"""Uygulamanın ana penceresi: soldaki menü ve sağdaki içerik alanı.
 
-Yeni bir ekran bağlamak için MODULLER listesinde ilgili modülün "sinif" değerini
-YapimAsamasinda yerine yeni ekran sınıfı yapmak yeterlidir.
-"""
 
 import customtkinter as ctk
 
 from gui.ana_panel import AnaPanel
 from gui.masalar import MasalarEkrani
+from gui.menu_yonetimi import MenuYonetimiEkrani
+from gui.odemeler import OdemelerEkrani
+from gui.siparisler import SiparislerEkrani
 from gui.tema import RENKLER, temayi_uygula, yazi
-from gui.yapim_asamasinda import YapimAsamasinda
 
 MODULLER = [
     {"anahtar": "ana_panel", "baslik": "Ana Panel", "sinif": AnaPanel},
@@ -21,38 +19,19 @@ MODULLER = [
                        "Masaya sipariş açma"],
     },
     {
-        "anahtar": "rezervasyonlar", "baslik": "Rezervasyonlar", "sinif": None,
-        "aciklama": "Müşteri rezervasyonlarının kaydı ve takibi.",
-        "ozellikler": ["Tarihe göre rezervasyon listesi",
-                       "Rezervasyon ekleme, güncelleme ve iptal",
-                       "Rezervasyona masa atama"],
-    },
-    {
-        "anahtar": "siparisler", "baslik": "Siparişler", "sinif": None,
-        "aciklama": "Masalardan alınan siparişler ve hazırlık durumu.",
+        "anahtar": "siparisler", "baslik": "Siparişler", "sinif": SiparislerEkrani,
+        "aciklama": "Sipariş oluşturma, geçmiş ve hazırlık durumu.",
         "ozellikler": ["Açık ve kapanmış siparişlerin listesi",
                        "Siparişe menüden ürün ekleme ve çıkarma",
-                       "Sipariş durumunu güncelleme ve hesabı kapatma"],
+                       "Sipariş durumunu güncelleme; ödeme ekranında hesabı kapatma"],
     },
     {
-        "anahtar": "menu", "baslik": "Menü", "sinif": None,
+        "anahtar": "menu", "baslik": "Menü", "sinif": MenuYonetimiEkrani,
         "aciklama": "Menüdeki yemek ve içecekler.",
         "ozellikler": ["Kategoriye göre ürün listesi",
                        "Ürün ekleme, fiyat güncelleme ve silme"],
     },
-    {
-        "anahtar": "stok", "baslik": "Stok", "sinif": None,
-        "aciklama": "Mutfak malzemeleri ve stok seviyeleri.",
-        "ozellikler": ["Malzeme listesi ve mevcut miktar",
-                       "Malzeme ekleme, miktar güncelleme ve silme",
-                       "Asgari seviyenin altındaki malzemeleri vurgulama"],
-    },
-    {
-        "anahtar": "personel", "baslik": "Personel", "sinif": None,
-        "aciklama": "Restoran çalışanları ve görevleri.",
-        "ozellikler": ["Personel listesi ve görevleri",
-                       "Personel ekleme, bilgi güncelleme ve silme"],
-    },
+    {"anahtar": "odemeler", "baslik": "Hesap ve Ödeme", "sinif": OdemelerEkrani},
 ]
 
 
@@ -70,6 +49,7 @@ class AnaPencere(ctk.CTk):
         self.title("S2_G14 Restoran")
         self.geometry("1200x740")
         self.minsize(1000, 640)
+        self.protocol("WM_DELETE_WINDOW", self._pencereyi_kapat)
 
         self._yan_menu_olustur()
         self.icerik = ctk.CTkFrame(self, fg_color=RENKLER["arka_plan"], corner_radius=0)
@@ -109,15 +89,14 @@ class AnaPencere(ctk.CTk):
 
     def sayfa_ac(self, anahtar):
         """Menüden seçilen ekranı açar. Ekran her açılışta yeniden kurulur, veriler tazelenir."""
-        modul = next(m for m in self.moduller if m["anahtar"] == anahtar)
+        modul = next((m for m in self.moduller if m["anahtar"] == anahtar), None)
+        if modul is None:
+            raise ValueError(f"Bilinmeyen ekran anahtarı: {anahtar}")
 
         if self.aktif_sayfa is not None:
             self.aktif_sayfa.destroy()
 
-        if modul["sinif"] is None:
-            self.aktif_sayfa = YapimAsamasinda(self.icerik, self, modul)
-        else:
-            self.aktif_sayfa = modul["sinif"](self.icerik, self)
+        self.aktif_sayfa = modul["sinif"](self.icerik, self)
         self.aktif_sayfa.pack(fill="both", expand=True)
 
         for a, dugme in self.menu_dugmeleri.items():
@@ -127,3 +106,9 @@ class AnaPencere(ctk.CTk):
                 hover_color=RENKLER["vurgu_koyu"] if secili else RENKLER["yan_menu_secili"],
                 font=yazi(14, secili),
             )
+
+    def _pencereyi_kapat(self):
+        """Varsa veri tabanı bağlantısını kapatıp uygulamadan çıkar."""
+        if self.vt is not None:
+            self.vt.baglantiyi_kapat()
+        self.destroy()

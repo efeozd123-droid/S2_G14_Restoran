@@ -1,4 +1,4 @@
-"""Arayüzün renkleri ve yazı tipleri. Tüm ekranlar renkleri buradan alır."""
+
 
 import customtkinter as ctk
 

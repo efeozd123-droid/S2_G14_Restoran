@@ -1,8 +1,6 @@
-"""Uygulamayı başlatır. PyCharm'da bu dosya çalıştırılır.
+"""Uygulamayı başlatır."""
 
-VeriTabani sınıfı (kod/modeller/veritabani.py) öğrenciler tarafından yazılır. Dosya henüz yoksa
-veya bağlantı açılamazsa arayüz "bağlantısız" modda açılır.
-"""
+import sqlite3
 
 from gui.ana_pencere import AnaPencere
 
@@ -10,12 +8,12 @@ from gui.ana_pencere import AnaPencere
 def veritabanina_baglan():
     """(vt, hata_metni) döner. Bağlantı yoksa vt None olur."""
     try:
-        from modeller.veritabani import VeriTabani
-    except ImportError as hata:
-        return None, hata
+        from veritabani import VeriTabani
+    except ImportError:
+        return None, None
     try:
         return VeriTabani(), None
-    except Exception as hata:
+    except (OSError, sqlite3.Error, TypeError, ValueError) as hata:
         return None, hata
 
 

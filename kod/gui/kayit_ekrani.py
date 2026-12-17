@@ -1,11 +1,6 @@
 """Liste + form düzeninde, dört CRUD işlemini yapan ortak ekran şablonu.
 
-Her modül ekranı (Masalar, Personel, Menü...) bu sınıftan türetilir ve yalnızca şunları verir:
-  - SUTUNLAR: tabloda görünen sütunlar [("anahtar", "Başlık", genişlik), ...]; ilk sütun kaydın kimliği
-  - ALANLAR:  formdaki alanlar (FormPaneli biçimi); anahtarları SUTUNLAR'dakilerle eşleşir
-  - dört bağlantı metodu: kayitlari_getir, kayit_ekle, kayit_guncelle, kayit_sil
-Bağlantı metotları öğrencilerin yazdığı model sınıflarını ve VeriTabani metotlarını çağırır.
-Bu dosyada iş mantığı ve SQL yoktur.
+Her modül ekranı (Masalar, Personel, Menü...) bu sınıftan türetil
 """
 
 import sqlite3
@@ -24,7 +19,7 @@ class KayitEkrani(Sayfa):
     ALANLAR = []
     durum_sutunu = None          # renkli gösterilecek sütunun anahtarı (isteğe bağlı)
     DURUM_RENKLERI = {}          # {"Boş": "#3F7D58", ...}
-    bekleme_mesaji = "Bu modülün sınıfları ve VeriTabani metotları henüz yazılmadı."
+    bekleme_mesaji = "Bu kayıt ekranının veri bağlantıları tanımlanmamış."
 
     # ------------------------------------------------ alt sınıfın dolduracağı bağlantı metotları
 
@@ -56,7 +51,7 @@ class KayitEkrani(Sayfa):
                 self._tum_satirlar = list(self.kayitlari_getir())
             except NotImplementedError:
                 self.bekliyor = True
-            except Exception as hata:
+            except (AttributeError, TypeError, ValueError, sqlite3.Error) as hata:
                 hata_goster(f"Kayıtlar yüklenemedi:\n{hata}")
 
         if self.bekliyor:
@@ -109,7 +104,7 @@ class KayitEkrani(Sayfa):
         kart = ctk.CTkFrame(self.govde, fg_color=RENKLER["kart"], corner_radius=12,
                             border_width=1, border_color=RENKLER["kenar"])
         kart.pack(fill="x", anchor="n")
-        ctk.CTkLabel(kart, text="Durum: back end bekleniyor", font=yazi(15, True),
+        ctk.CTkLabel(kart, text="Durum: veri bağlantısı tanımlanmamış", font=yazi(15, True),
                      text_color=RENKLER["vurgu_koyu"], anchor="w").pack(fill="x", padx=20,
                                                                        pady=(18, 4))
         ctk.CTkLabel(kart, text=self.bekleme_mesaji, font=yazi(13), text_color=RENKLER["yazi"],
@@ -125,7 +120,7 @@ class KayitEkrani(Sayfa):
     def listeyi_yenile(self):
         try:
             self._tum_satirlar = list(self.kayitlari_getir())
-        except Exception as hata:
+        except (AttributeError, TypeError, ValueError, sqlite3.Error) as hata:
             hata_goster(f"Kayıtlar yüklenemedi:\n{hata}")
             self._tum_satirlar = []
         self.aramayi_uygula()
@@ -147,8 +142,8 @@ class KayitEkrani(Sayfa):
         toplam = len(self._tum_satirlar)
         self.sayac.configure(text=f"{len(satirlar)} / {toplam} kayıt" if metin else f"{toplam} kayıt")
 
-        # Düzenlenmekte olan kayıt hâlâ listedeyse seçili kalır (form korunur);
-        # süzgeç dışında kaldıysa seçim ve form temizlenir. Aksi hâlde Kaydet kopya kayıt ekler.
+        # Düzenlenmekte olan kayıt hâlâ listedeyse seçili kalır;
+        #dışında kaldıysa seçim ve form temizlenir.yoksae Kaydet kopya kayıt ekler.
         if self.secili_kimlik is not None:
             agac = self.tablo.agac
             eslesen = [i for i in agac.get_children()
@@ -168,8 +163,8 @@ class KayitEkrani(Sayfa):
         if satir is None:
             self.secili_kimlik = None
         elif satir[0] != self.secili_kimlik:
-            # Yalnızca başka bir kayda geçilince form doldurulur; aynı kayıt yeniden
-            # seçildiğinde (ör. arama sonrası) kullanıcının düzenlemeleri silinmez.
+            # Yalnızca başka bir kayda geçilince form doldururlur aynı kayıt yeniden
+            # seçildiğinde  kullanıcının düzenlemeleri silinmez.
             self.secili_kimlik = satir[0]
             self.form.temizle()
             degerler = {}
@@ -187,7 +182,7 @@ class KayitEkrani(Sayfa):
             baslik = self.SUTUNLAR[0][1]
             self.mod_etiketi.configure(text=f"Seçili kayıt düzenleniyor ({baslik}: {self.secili_kimlik})")
 
-    # ------------------------------------------------ işlemler
+
 
     def yeni(self):
         self.tablo.agac.selection_remove(self.tablo.agac.selection())
@@ -206,7 +201,7 @@ class KayitEkrani(Sayfa):
         try:
             islem()
         except NotImplementedError:
-            hata_goster("Bu işlem için back end metodu henüz yazılmadı.")
+            hata_goster("Bu işlem için veri bağlantısı tanımlanmamış.")
         except ValueError as hata:
             hata_goster(hata, "Geçersiz giriş")
         except sqlite3.Error as hata:
