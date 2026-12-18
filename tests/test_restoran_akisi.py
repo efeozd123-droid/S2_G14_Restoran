@@ -8,8 +8,8 @@ from pathlib import Path
 KOK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KOK / "kod"))
 
-from modeller import Masa, Odeme, Siparis, SiparisDetayi
-from veritabani import VeriTabani
+from modeller import Kategori, Masa, MenuUrunu, Odeme, Siparis, SiparisDetayi
+from modeller.veritabani import VeriTabani
 
 
 class ModelDogrulamaTestleri(unittest.TestCase):
@@ -39,6 +39,11 @@ class RestoranAkisiTestleri(unittest.TestCase):
     def setUp(self):
         self.gecici = tempfile.TemporaryDirectory()
         self.vt = VeriTabani(Path(self.gecici.name) / "akış.db")
+        # Testlerin kullandığı kayıtlar: 1 numaralı ürün, boş 1. masa ve dolu 2. masa.
+        kategori_id = self.vt.kategori_ekle(Kategori("Çorbalar"))
+        self.vt.menu_urunu_ekle(MenuUrunu(kategori_id, "Mercimek çorbası", 95))
+        self.vt.masa_ekle(Masa(1, 4))
+        self.vt.masa_ekle(Masa(2, 4, "Dolu"))
 
     def tearDown(self):
         self.vt.baglantiyi_kapat()
@@ -77,7 +82,7 @@ class RestoranAkisiTestleri(unittest.TestCase):
 
     def test_dolu_masaya_ikinci_siparis_acilamaz(self):
         ilk = Siparis(2, detaylar=[SiparisDetayi(1, 1, 95)])
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, "zaten açık sipariş"):
             self.vt.siparis_olustur(ilk)
 
     def test_olmayan_masaya_siparis_acilamaz(self):

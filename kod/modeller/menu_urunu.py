@@ -1,3 +1,5 @@
+import math
+
 from .dogrulama import aktif_degerine_cevir, pozitif_kimlige_cevir
 from .temel_kayit import TemelKayit
 
@@ -81,9 +83,12 @@ class MenuUrunu(TemelKayit):
             tutar = float(deger)
         except (TypeError, ValueError) as hata:
             raise ValueError("Fiyat sayısal olmalıdır.") from hata
-        if tutar < 0:
-            raise ValueError("Fiyat negatif olamaz.")
-        self._fiyat = round(tutar, 2)
+        if not math.isfinite(tutar):
+            raise ValueError("Fiyat sayısal olmalıdır.")
+        tutar = round(tutar, 2)
+        if tutar <= 0:
+            raise ValueError("Fiyat sıfırdan büyük olmalıdır.")
+        self._fiyat = tutar
 
     @property
     def aktif(self):

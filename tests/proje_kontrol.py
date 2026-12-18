@@ -11,7 +11,7 @@ sys.path.insert(0, str(KOD))
 
 
 def sql_kontrolu():
-    sql = (KOK / "veritabani.sql").read_text(encoding="utf-8")
+    sql = (KOD / "veritabani.sql").read_text(encoding="utf-8")
     baglanti = sqlite3.connect(":memory:")
     baglanti.executescript(sql)
 
@@ -29,6 +29,13 @@ def sql_kontrolu():
     assert tablolar == beklenen, tablolar
     assert list(baglanti.execute("PRAGMA foreign_key_check")) == []
 
+    baglanti.executescript("""
+        INSERT INTO kategoriler (kategori_adi) VALUES ('Ana yemekler');
+        INSERT INTO menu_urunleri (kategori_id, urun_adi, fiyat) VALUES (1, 'Izgara köfte', 375);
+        INSERT INTO masalar (masa_no, kapasite) VALUES (1, 4);
+        INSERT INTO siparisler (masa_id) VALUES (1);
+        INSERT INTO siparis_detaylari (siparis_id, urun_id, miktar, birim_fiyat) VALUES (1, 1, 2, 375);
+    """)
     toplam = baglanti.execute(
         "SELECT SUM(miktar * birim_fiyat) FROM siparis_detaylari WHERE siparis_id = ?",
         (1,),

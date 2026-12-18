@@ -175,8 +175,18 @@ class VeriTabani:
             (masa.masa_no, masa.kapasite, masa.durum, masa.konum or None),
         )
 
+    def _acik_siparis_var_mi(self, masa_id):
+        return self.baglantiyi_ac().execute(
+            "SELECT 1 FROM siparisler WHERE masa_id = ? AND durum NOT IN ('Ödendi', 'İptal') LIMIT 1",
+            (int(masa_id),),
+        ).fetchone() is not None
+
     def masa_guncelle(self, masa_id, masa_no, kapasite=None, durum="Boş", konum=""):
         masa = masa_no if isinstance(masa_no, Masa) else Masa(masa_no, kapasite, durum, konum)
+        if masa.durum != "Dolu" and self._acik_siparis_var_mi(masa_id):
+            raise ValueError(
+                "Bu masada açık sipariş var; sipariş kapanmadan masa durumu değiştirilemez."
+            )
         self._yaz(
             "UPDATE masalar SET masa_no = ?, kapasite = ?, durum = ?, konum = ? WHERE masa_id = ?",
             (masa.masa_no, masa.kapasite, masa.durum, masa.konum or None, int(masa_id)),

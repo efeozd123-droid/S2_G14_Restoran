@@ -72,6 +72,7 @@ class GuiSozlesmeTestleri(unittest.TestCase):
             icerik=object(),
             menu_dugmeleri=dugmeler,
         )
+        uygulama._sayfayi_kur = lambda modul: AnaPencere._sayfayi_kur(uygulama, modul)
 
         with patch("gui.ana_pencere.yazi", side_effect=lambda boyut, kalin=False: (boyut, kalin)):
             AnaPencere.sayfa_ac(uygulama, "menu")
@@ -104,7 +105,7 @@ class SahteMenuVeriTabani:
         self.silinen = None
 
     def menu_urunlerini_getir(self):
-        return [(1, "Ayran", "İçecekler", 55.0, 1)]
+        return [(1, "Ayran", 3, "İçecekler", "Yayık ayranı", 55.0, 1)]
 
     def menu_urunu_ekle(self, urun):
         self.eklenen = urun
@@ -136,7 +137,7 @@ class MenuAkisiTestleri(unittest.TestCase):
     def test_menu_listeleme_donusumu(self):
         self.assertEqual(
             MenuYonetimiEkrani.kayitlari_getir(self.ekran),
-            [(1, "Ayran", "İçecekler", 55.0, "Satışta")],
+            [(1, "Ayran", "İçecekler", 55.0, "Satışta", "Yayık ayranı")],
         )
 
     def test_menu_ekle_guncelle_sil_baglantilari(self):
@@ -194,26 +195,31 @@ class MasaVeSiparisGuiTestleri(unittest.TestCase):
 
 
 class SqlBaslangicTestleri(unittest.TestCase):
-    def test_silinen_ornek_urun_sonraki_acilista_geri_gelmez(self):
-        sql = (KOK / "veritabani.sql").read_text(encoding="utf-8")
+    def test_silinen_urun_sonraki_acilista_geri_gelmez(self):
+        sql = (KOK / "kod" / "veritabani.sql").read_text(encoding="utf-8")
         baglanti = sqlite3.connect(":memory:")
         baglanti.executescript(sql)
-        baglanti.execute("DELETE FROM menu_urunleri WHERE urun_id = ?", (8,))
+        baglanti.execute("INSERT INTO kategoriler (kategori_adi) VALUES ('Çorbalar')")
+        baglanti.executemany(
+            "INSERT INTO menu_urunleri (kategori_id, urun_adi, fiyat) VALUES (1, ?, 95)",
+            [("Mercimek",), ("Ezogelin",)],
+        )
+        baglanti.execute("DELETE FROM menu_urunleri WHERE urun_id = ?", (2,))
         baglanti.commit()
 
         baglanti.executescript(sql)
 
         sonuc = baglanti.execute(
-            "SELECT urun_id FROM menu_urunleri WHERE urun_id = ?", (8,)
+            "SELECT urun_id FROM menu_urunleri WHERE urun_id = ?", (2,)
         ).fetchone()
         self.assertIsNone(sonuc)
         self.assertEqual(
-            baglanti.execute("SELECT COUNT(*) FROM menu_urunleri").fetchone()[0], 7
+            baglanti.execute("SELECT COUNT(*) FROM menu_urunleri").fetchone()[0], 1
         )
         baglanti.close()
 
     def test_odeme_ekrani_degerleri_sql_kisitlariyla_uyumlu(self):
-        sql = (KOK / "veritabani.sql").read_text(encoding="utf-8")
+        sql = (KOK / "kod" / "veritabani.sql").read_text(encoding="utf-8")
         for yontem in ("Nakit", "Kredi Kartı", "Banka Kartı"):
             self.assertIn(yontem, Odeme.YONTEMLER)
             self.assertIn(yontem, sql)

@@ -99,7 +99,7 @@ class OdemelerEkrani(Sayfa):
             return
         try:
             self.vt.odeme_yap(Odeme(bilgi[0], self.odeme_yontemi.get(), bilgi[1]))
-        except (ValueError, TypeError) as hata:
+        except (ValueError, TypeError, sqlite3.Error) as hata:
             hata_goster(hata, "Ödeme kaydedilemedi")
             return
         bilgi_goster("Ödeme kaydedildi ve masa boş durumuna alındı.")

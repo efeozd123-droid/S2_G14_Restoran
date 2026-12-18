@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS menu_urunleri (
     kategori_id INTEGER NOT NULL,
     urun_adi TEXT NOT NULL UNIQUE,
     aciklama TEXT,
-    fiyat REAL NOT NULL CHECK (fiyat >= 0),
+    fiyat REAL NOT NULL CHECK (fiyat > 0),
     aktif INTEGER NOT NULL DEFAULT 1 CHECK (aktif IN (0, 1)),
     FOREIGN KEY (kategori_id) REFERENCES kategoriler (kategori_id) ON DELETE RESTRICT
 );

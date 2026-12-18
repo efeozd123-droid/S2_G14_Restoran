@@ -1,8 +1,10 @@
 """Uygulama açıldığında görünen özet ekranı."""
 
+import sqlite3
+
 import customtkinter as ctk
 
-from gui.bilesenler import BilgiKarti, ikincil_dugme
+from gui.bilesenler import BilgiKarti, hata_goster, ikincil_dugme
 from gui.sayfa import Sayfa
 from gui.tema import RENKLER, yazi
 
@@ -14,16 +16,21 @@ class AnaPanel(Sayfa):
     def icerigi_olustur(self):
         kartlar = ctk.CTkFrame(self.govde, fg_color="transparent")
         kartlar.pack(fill="x")
-        # Sayılar ilgili VeriTabani metotları yazılınca doldurulacak; şimdilik "—".
+        sayilar = self._sayilari_getir()
         bilgiler = [
-            ("Dolu masa", "Şu an servis verilen masalar", RENKLER["vurgu"]),
-            ("Bugünkü rezervasyon", "Bugün için kayıtlı", RENKLER["basari"]),
-            ("Açık sipariş", "Hazırlanan veya servis bekleyen", RENKLER["uyari"]),
-            ("Kritik stok", "Asgari seviyenin altındaki ürünler", RENKLER["tehlike"]),
+            ("Toplam masa", sayilar.get("toplam_masa", "—"), "Salonda kayıtlı masalar",
+             RENKLER["basari"]),
+            ("Dolu masa", sayilar.get("dolu_masa", "—"), "Şu an servis verilen masalar",
+             RENKLER["vurgu"]),
+            ("Açık sipariş", sayilar.get("acik_siparis", "—"), "Henüz ödenmemiş siparişler",
+             RENKLER["uyari"]),
+            ("Bugünkü satış",
+             f"{sayilar['gunluk_satis']:.2f} TL" if sayilar else "—",
+             "Bugün alınan ödemeler", RENKLER["tehlike"]),
         ]
         self.kartlar = {}
-        for sutun, (baslik, aciklama, renk) in enumerate(bilgiler):
-            kart = BilgiKarti(kartlar, baslik, "—", aciklama, renk)
+        for sutun, (baslik, deger, aciklama, renk) in enumerate(bilgiler):
+            kart = BilgiKarti(kartlar, baslik, deger, aciklama, renk)
             kart.grid(row=0, column=sutun, sticky="nsew", padx=(0 if sutun == 0 else 12, 0))
             kartlar.grid_columnconfigure(sutun, weight=1, uniform="kart")
             self.kartlar[baslik] = kart
@@ -39,3 +46,13 @@ class AnaPanel(Sayfa):
                                   lambda a=modul["anahtar"]: self.uygulama.sayfa_ac(a))
             dugme.grid(row=0, column=sira, sticky="ew", padx=(0, 10))
             dugmeler.grid_columnconfigure(sira, weight=1, uniform="dugme")
+
+    def _sayilari_getir(self):
+        """Kart sayılarını döner; bağlantı yoksa veya okunamazsa boş sözlük döner."""
+        if self.vt is None:
+            return {}
+        try:
+            return self.vt.ana_panel_sayaclari()
+        except sqlite3.Error as hata:
+            hata_goster(f"Ana panel sayıları yüklenemedi:\n{hata}")
+            return {}

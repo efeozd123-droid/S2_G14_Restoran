@@ -11,7 +11,7 @@ KOK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KOK / "kod"))
 
 from modeller import Kategori, MenuUrunu
-from veritabani import VeriTabani
+from modeller.veritabani import VeriTabani
 
 
 class ModelTestleri(unittest.TestCase):
@@ -21,12 +21,12 @@ class ModelTestleri(unittest.TestCase):
 
     def test_bos_urun_adi_reddedilir(self):
         with self.assertRaises(ValueError):
-            MenuUrunu("", 1, fiyat=10)
+            MenuUrunu(1, "", fiyat=10)
 
     def test_gecersiz_fiyatlar_reddedilir(self):
         for fiyat in (0, -1, "fiyat"):
             with self.subTest(fiyat=fiyat), self.assertRaises(ValueError):
-                MenuUrunu("Test", 1, fiyat=fiyat)
+                MenuUrunu(1, "Test", fiyat=fiyat)
 
     def test_aktiflik_degerleri_dogru_cevrilir(self):
         for deger in (True, 1, "1", "true", "Evet", "Aktif", "Satışta"):
@@ -34,7 +34,7 @@ class ModelTestleri(unittest.TestCase):
                 self.assertTrue(Kategori("Test", aktif=deger).aktif)
         for deger in (False, 0, "0", "false", "Hayır", "Pasif", "Satış dışı"):
             with self.subTest(deger=deger):
-                self.assertFalse(MenuUrunu("Test", 1, fiyat=10, aktif=deger).aktif)
+                self.assertFalse(MenuUrunu(1, "Test", fiyat=10, aktif=deger).aktif)
 
     def test_gecersiz_aktiflik_degerleri_reddedilir(self):
         for deger in (None, "", "belirsiz", 2, -1):
@@ -42,10 +42,10 @@ class ModelTestleri(unittest.TestCase):
                 Kategori("Test", aktif=deger)
 
     def test_kategori_kimligi_pozitif_tam_sayi_olmalidir(self):
-        self.assertEqual(MenuUrunu("Test", "3", fiyat=10).kategori, 3)
+        self.assertEqual(MenuUrunu("3", "Test", fiyat=10).kategori, 3)
         for kategori in (None, "", "kategori", 0, -1, True, 1.5):
             with self.subTest(kategori=kategori), self.assertRaises(ValueError):
-                MenuUrunu("Test", kategori, fiyat=10)
+                MenuUrunu(kategori, "Test", fiyat=10)
 
 
 class VeriTabaniTestleri(unittest.TestCase):
@@ -65,29 +65,29 @@ class VeriTabaniTestleri(unittest.TestCase):
         kategori_id = self.vt.kategori_ekle(kategori)
         with self.assertRaises(ValueError):
             self.vt.kategori_ekle(kategori)
-        urun = MenuUrunu("Test urunu", kategori_id, fiyat=15)
+        urun = MenuUrunu(kategori_id, "Test urunu", fiyat=15)
         self.vt.menu_urunu_ekle(urun)
         with self.assertRaises(ValueError):
             self.vt.menu_urunu_ekle(urun)
 
     def test_kullanilan_kategori_silinemez(self):
         kategori_id = self.vt.kategori_ekle(Kategori("Kullanilan"))
-        self.vt.menu_urunu_ekle(MenuUrunu("Bagli urun", kategori_id, fiyat=20))
+        self.vt.menu_urunu_ekle(MenuUrunu(kategori_id, "Bagli urun", fiyat=20))
         with self.assertRaises(ValueError):
             self.vt.kategori_sil(kategori_id)
 
     def test_menu_crud(self):
         kategori_id = self.vt.kategori_ekle(Kategori("CRUD"))
-        urun_id = self.vt.menu_urunu_ekle(MenuUrunu("Ilk", kategori_id, fiyat=10))
+        urun_id = self.vt.menu_urunu_ekle(MenuUrunu(kategori_id, "Ilk", fiyat=10))
         self.assertTrue(any(s[0] == urun_id for s in self.vt.menu_urunlerini_getir()))
-        self.vt.menu_urunu_guncelle(urun_id, MenuUrunu("Yeni", kategori_id, fiyat=25))
-        self.assertEqual(self.vt.menu_urunlerini_getir(arama="Yeni")[0][3], 25)
+        self.vt.menu_urunu_guncelle(urun_id, MenuUrunu(kategori_id, "Yeni", fiyat=25))
+        self.assertEqual(self.vt.menu_urunlerini_getir(arama="Yeni")[0][5], 25)
         self.vt.menu_urunu_sil(urun_id)
         self.assertEqual(self.vt.menu_urunlerini_getir(arama="Yeni"), [])
 
     def test_bulunamayan_kayitlar_guncellenemez_ve_silinemez(self):
         kategori = Kategori("Olmayan")
-        urun = MenuUrunu("Olmayan", 1, fiyat=10)
+        urun = MenuUrunu(1, "Olmayan", fiyat=10)
         islemler = (
             lambda: self.vt.kategori_guncelle(99999, kategori),
             lambda: self.vt.kategori_sil(99999),
