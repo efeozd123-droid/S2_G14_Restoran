@@ -1,0 +1,271 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Sınıf diyagramı" id="sinif">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" page="1" pageWidth="1830" pageHeight="960">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="paket" value="modeller" style="shape=folder;fontStyle=1;tabWidth=100;tabHeight=24;tabPosition=left;html=1;fillColor=none;strokeColor=#666666;verticalAlign=top;align=left;spacingLeft=20;spacingTop=-2;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1320" height="906" as="geometry" />
+        </mxCell>
+        <mxCell id="TemelKayit" value="TemelKayit" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=26;html=1;collapsible=0;fontSize=13;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="560" y="60" width="240" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="TemelKayit_a" value="&lt;div style=&quot;line-height:16px&quot;&gt;- _kimlik: int&lt;br&gt;+ kimlik «property»&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-1;overflow=hidden;whiteSpace=wrap;fontSize=12;" vertex="1" parent="TemelKayit">
+          <mxGeometry x="0" y="26" width="240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="TemelKayit_c" value="" style="line;strokeWidth=1;fillColor=none;html=1;" vertex="1" parent="TemelKayit">
+          <mxGeometry x="0" y="62" width="240" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="TemelKayit_m" value="&lt;div style=&quot;line-height:16px&quot;&gt;+ __init__(kimlik)&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-1;overflow=hidden;whiteSpace=wrap;fontSize=12;" vertex="1" parent="TemelKayit">
+          <mxGeometry x="0" y="66" width="240" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="Kategori" value="Kategori" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=26;html=1;collapsible=0;fontSize=13;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="40" y="240" width="300" height="154" as="geometry" />
+        </mxCell>
+        <mxCell id="Kategori_a" value="&lt;div style=&quot;line-height:16px&quot;&gt;- _kategori_adi: str&lt;br&gt;- _aciklama: str&lt;br&gt;- _aktif: bool&lt;br&gt;+ kategori_id, kategori_adi,&lt;br&gt;&amp;nbsp;&amp;nbsp; aciklama, aktif «property»&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-1;overflow=hidden;whiteSpace=wrap;fontSize=12;" vertex="1" parent="Kategori">
+          <mxGeometry x="0" y="26" width="300" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="Kategori_c" value="" style="line;strokeWidth=1;fillColor=none;html=1;" vertex="1" parent="Kategori">
+          <mxGeometry x="0" y="110" width="300" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Kategori_m" value="&lt;div style=&quot;line-height:16px&quot;&gt;+ __init__(kategori_adi, aciklama, aktif,&lt;br&gt;&amp;nbsp;&amp;nbsp; kategori_id, id)&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-1;overflow=hidden;whiteSpace=wrap;fontSize=12;" vertex="1" parent="Kategori">
+          <mxGeometry x="0" y="114" width="300" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="MenuUrunu" value="MenuUrunu" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=26;html=1;collapsible=0;fontSize=13;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="460" y="240" width="330" height="186" as="geometry" />
+        </mxCell>
+        <mxCell id="MenuUrunu_a" value="&lt;div style=&quot;line-height:16px&quot;&gt;- _kategori: int&lt;br&gt;- _urun_adi: str&lt;br&gt;- _aciklama: str&lt;br&gt;- _fiyat: float&lt;br&gt;- _aktif: bool&lt;br&gt;+ urun_id, kategori, kategori_id, urun_adi,&lt;br&gt;&amp;nbsp;&amp;nbsp; aciklama, fiyat, aktif «property»&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-1;overflow=hidden;whiteSpace=wrap;fontSize=12;" vertex="1" parent="MenuUrunu">
+          <mxGeometry x="0" y="26" width="330" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="MenuUrunu_c" value="" style="line;strokeWidth=1;fillColor=none;html=1;" vertex="1" parent="MenuUrunu">
+          <mxGeometry x="0" y="142" width="330" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="MenuUrunu_m" value="&lt;div style=&quot;line-height:16px&quot;&gt;+ __init__(kategori_id, urun_adi, fiyat,&lt;br&gt;&amp;nbsp;&amp;nbsp; aciklama, aktif, urun_id, kategori)&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-1;overflow=hidden;whiteSpace=wrap;fontSize=12;" vertex="1" parent="MenuUrunu">
+          <mxGeometry x="0" y="146" width="330" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="Masa" value="Masa" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=26;html=1;collapsible=0;fontSize=13;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="910" y="240" width="310" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="Masa_a" value="&lt;div style=&quot;line-height:16px&quot;&gt;+ DURUMLAR: tuple&lt;br&gt;- _masa_no: int&lt;br&gt;- _kapasite: int&lt;br&gt;- _durum: str&lt;br&gt;- _konum: str&lt;br&gt;+ masa_id, masa_no, kapasite, durum,&lt;br&gt;&amp;nbsp;&amp;nbsp; konum «property»&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-1;overflow=hidden;whiteSpace=wrap;fontSize=12;" vertex="1" parent="Masa">
+          <mxGeometry x="0" y="26" width="310" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="Masa_c" value="" style="line;strokeWidth=1;fillColor=none;html=1;" vertex="1" parent="Masa">
+          <mxGeometry x="0" y="142" width="310" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Masa_m" value="&lt;div style=&quot;line-height:16px&quot;&gt;+ __init__(masa_no, kapasite, durum,&lt;br&gt;&amp;nbsp;&amp;nbsp; konum, masa_id)&lt;br&gt;+ from_row(satir): Masa «classmethod»&lt;br&gt;+ to_params(): tuple&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-1;overflow=hidden;whiteSpace=wrap;fontSize=12;" vertex="1" parent="Masa">
+          <mxGeometry x="0" y="146" width="310" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="SiparisDetayi" value="SiparisDetayi" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=26;html=1;collapsible=0;fontSize=13;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="40" y="620" width="330" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="SiparisDetayi_a" value="&lt;div style=&quot;line-height:16px&quot;&gt;+ siparis_id: int&lt;br&gt;+ urun_id: int&lt;br&gt;+ miktar: int&lt;br&gt;+ birim_fiyat: float&lt;br&gt;+ notlar: str&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-1;overflow=hidden;whiteSpace=wrap;fontSize=12;" vertex="1" parent="SiparisDetayi">
+          <mxGeometry x="0" y="26" width="330" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="SiparisDetayi_c" value="" style="line;strokeWidth=1;fillColor=none;html=1;" vertex="1" parent="SiparisDetayi">
+          <mxGeometry x="0" y="110" width="330" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="SiparisDetayi_m" value="&lt;div style=&quot;line-height:16px&quot;&gt;+ __init__(urun_id, miktar, birim_fiyat,&lt;br&gt;&amp;nbsp;&amp;nbsp; notlar, siparis_id, detay_id)&lt;br&gt;+ satir_toplami(): float&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-1;overflow=hidden;whiteSpace=wrap;fontSize=12;" vertex="1" parent="SiparisDetayi">
+          <mxGeometry x="0" y="114" width="330" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="Siparis" value="Siparis" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=26;html=1;collapsible=0;fontSize=13;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="500" y="620" width="330" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="Siparis_a" value="&lt;div style=&quot;line-height:16px&quot;&gt;+ DURUMLAR: tuple&lt;br&gt;- _masa_id: int&lt;br&gt;- _durum: str&lt;br&gt;- _notlar: str&lt;br&gt;- _detaylar: list&lt;br&gt;+ acilis_zamani: str&lt;br&gt;+ kapanis_zamani: str&lt;br&gt;+ siparis_id, masa_id, durum, notlar,&lt;br&gt;&amp;nbsp;&amp;nbsp; detaylar «property»&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-1;overflow=hidden;whiteSpace=wrap;fontSize=12;" vertex="1" parent="Siparis">
+          <mxGeometry x="0" y="26" width="330" height="152" as="geometry" />
+        </mxCell>
+        <mxCell id="Siparis_c" value="" style="line;strokeWidth=1;fillColor=none;html=1;" vertex="1" parent="Siparis">
+          <mxGeometry x="0" y="174" width="330" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Siparis_m" value="&lt;div style=&quot;line-height:16px&quot;&gt;+ __init__(masa_id, detaylar, durum, notlar,&lt;br&gt;&amp;nbsp;&amp;nbsp; acilis_zamani, kapanis_zamani, siparis_id)&lt;br&gt;+ detay_ekle(detay)&lt;br&gt;+ toplam_tutar(): float&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-1;overflow=hidden;whiteSpace=wrap;fontSize=12;" vertex="1" parent="Siparis">
+          <mxGeometry x="0" y="178" width="330" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="Odeme" value="Odeme" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=26;html=1;collapsible=0;fontSize=13;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="950" y="620" width="310" height="138" as="geometry" />
+        </mxCell>
+        <mxCell id="Odeme_a" value="&lt;div style=&quot;line-height:16px&quot;&gt;+ YONTEMLER: tuple&lt;br&gt;+ siparis_id: int&lt;br&gt;+ odeme_yontemi: str&lt;br&gt;+ tutar: float&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-1;overflow=hidden;whiteSpace=wrap;fontSize=12;" vertex="1" parent="Odeme">
+          <mxGeometry x="0" y="26" width="310" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="Odeme_c" value="" style="line;strokeWidth=1;fillColor=none;html=1;" vertex="1" parent="Odeme">
+          <mxGeometry x="0" y="94" width="310" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Odeme_m" value="&lt;div style=&quot;line-height:16px&quot;&gt;+ __init__(siparis_id, odeme_yontemi,&lt;br&gt;&amp;nbsp;&amp;nbsp; tutar, odeme_id)&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-1;overflow=hidden;whiteSpace=wrap;fontSize=12;" vertex="1" parent="Odeme">
+          <mxGeometry x="0" y="98" width="310" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="VeriTabani" value="VeriTabani" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=26;html=1;collapsible=0;fontSize=13;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="240" width="350" height="458" as="geometry" />
+        </mxCell>
+        <mxCell id="VeriTabani_a" value="&lt;div style=&quot;line-height:16px&quot;&gt;+ db_yolu: Path&lt;br&gt;+ sql_yolu: Path&lt;br&gt;+ baglanti: Connection&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-1;overflow=hidden;whiteSpace=wrap;fontSize=12;" vertex="1" parent="VeriTabani">
+          <mxGeometry x="0" y="26" width="350" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="VeriTabani_c" value="" style="line;strokeWidth=1;fillColor=none;html=1;" vertex="1" parent="VeriTabani">
+          <mxGeometry x="0" y="78" width="350" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="VeriTabani_m" value="&lt;div style=&quot;line-height:16px&quot;&gt;+ __init__(db_yolu, sql_yolu)&lt;br&gt;+ baglantiyi_ac()&lt;br&gt;+ baglantiyi_kapat()&lt;br&gt;+ semayi_olustur()&lt;br&gt;+ kategori_ekle / getir / guncelle / sil()&lt;br&gt;+ kategorileri_getir()&lt;br&gt;+ menu_urunu_ekle / getir / guncelle / sil()&lt;br&gt;+ menu_urunlerini_getir(kategori_id, arama)&lt;br&gt;+ aktif_menu_urunlerini_getir()&lt;br&gt;+ masa_ekle / guncelle / sil()&lt;br&gt;+ masalari_getir()&lt;br&gt;+ siparis_olustur(siparis)&lt;br&gt;+ siparis_getir(siparis_id)&lt;br&gt;+ siparis_durum_guncelle(siparis_id, yeni_durum)&lt;br&gt;+ acik_siparisleri_getir()&lt;br&gt;+ siparis_gecmisini_getir()&lt;br&gt;+ siparis_detaylarini_getir(siparis_id)&lt;br&gt;+ siparis_icin_masalari_getir(rezerve_dahil)&lt;br&gt;+ siparis_toplami(siparis_id)&lt;br&gt;+ odeme_yap(odeme)&lt;br&gt;+ odeme_getir(siparis_id)&lt;br&gt;+ odenecek_siparisleri_getir()&lt;br&gt;+ ana_panel_sayaclari()&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-1;overflow=hidden;whiteSpace=wrap;fontSize=12;" vertex="1" parent="VeriTabani">
+          <mxGeometry x="0" y="82" width="350" height="376" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=0;endSize=14;exitX=0.50000;exitY=0.00000;exitPerimeter=0;entryX=0.50000;entryY=1.00000;entryPerimeter=0;" edge="1" parent="1" source="Kategori" target="TemelKayit">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="190" y="190" />
+              <mxPoint x="680" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=0;endSize=14;exitX=0.50000;exitY=0.00000;exitPerimeter=0;entryX=0.50000;entryY=1.00000;entryPerimeter=0;" edge="1" parent="1" source="MenuUrunu" target="TemelKayit">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="625" y="190" />
+              <mxPoint x="680" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=0;endSize=14;exitX=0.50000;exitY=0.00000;exitPerimeter=0;entryX=0.50000;entryY=1.00000;entryPerimeter=0;" edge="1" parent="1" source="Masa" target="TemelKayit">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1065" y="190" />
+              <mxPoint x="680" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=0;endSize=14;exitX=0.50000;exitY=1.00000;exitPerimeter=0;entryX=0.50000;entryY=1.00000;entryPerimeter=0;" edge="1" parent="1" source="SiparisDetayi" target="TemelKayit">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="205" y="910" />
+              <mxPoint x="1300" y="910" />
+              <mxPoint x="1300" y="190" />
+              <mxPoint x="680" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=0;endSize=14;exitX=0.50000;exitY=1.00000;exitPerimeter=0;entryX=0.50000;entryY=1.00000;entryPerimeter=0;" edge="1" parent="1" source="Siparis" target="TemelKayit">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="665" y="910" />
+              <mxPoint x="1300" y="910" />
+              <mxPoint x="1300" y="190" />
+              <mxPoint x="680" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=0;endSize=14;exitX=0.50000;exitY=1.00000;exitPerimeter=0;entryX=0.50000;entryY=1.00000;entryPerimeter=0;" edge="1" parent="1" source="Odeme" target="TemelKayit">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1105" y="910" />
+              <mxPoint x="1300" y="910" />
+              <mxPoint x="1300" y="190" />
+              <mxPoint x="680" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=none;rounded=0;html=1;endArrow=open;endSize=10;exitX=0.00000;exitY=0.32258;exitPerimeter=0;entryX=1.00000;entryY=0.38961;entryPerimeter=0;" edge="1" parent="1" source="MenuUrunu" target="Kategori">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6_0" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=none;" vertex="1" connectable="0" parent="e6">
+          <mxGeometry x="-0.7000" relative="1" as="geometry">
+            <mxPoint x="0.0" y="-10.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6_1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=none;" vertex="1" connectable="0" parent="e6">
+          <mxGeometry x="0.7667" relative="1" as="geometry">
+            <mxPoint x="0.0" y="-10.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6_2" value="kategori" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=none;" vertex="1" connectable="0" parent="e6">
+          <mxGeometry x="0.0000" relative="1" as="geometry">
+            <mxPoint x="0.0" y="14.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=none;rounded=0;html=1;endArrow=open;endSize=10;exitX=0.50000;exitY=0.00000;exitPerimeter=0;entryX=0.30303;entryY=1.00000;entryPerimeter=0;" edge="1" parent="1" source="SiparisDetayi" target="MenuUrunu">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="205" y="520" />
+              <mxPoint x="560" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7_0" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=none;" vertex="1" connectable="0" parent="e7">
+          <mxGeometry x="-0.9563" relative="1" as="geometry">
+            <mxPoint x="19.0" y="0.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7_1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=none;" vertex="1" connectable="0" parent="e7">
+          <mxGeometry x="0.9417" relative="1" as="geometry">
+            <mxPoint x="12.0" y="0.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7_2" value="urun_id" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=none;" vertex="1" connectable="0" parent="e7">
+          <mxGeometry x="0.0018" relative="1" as="geometry">
+            <mxPoint x="0.0" y="-10.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=none;rounded=0;html=1;endArrow=open;endSize=10;exitX=0.50000;exitY=0.00000;exitPerimeter=0;entryX=0.50000;entryY=1.00000;entryPerimeter=0;" edge="1" parent="1" source="Siparis" target="Masa">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="665" y="520" />
+              <mxPoint x="1065" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8_0" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=none;" vertex="1" connectable="0" parent="e8">
+          <mxGeometry x="-0.9573" relative="1" as="geometry">
+            <mxPoint x="19.0" y="0.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8_1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=none;" vertex="1" connectable="0" parent="e8">
+          <mxGeometry x="0.9431" relative="1" as="geometry">
+            <mxPoint x="12.0" y="0.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8_2" value="masa_id" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=none;" vertex="1" connectable="0" parent="e8">
+          <mxGeometry x="0.0676" relative="1" as="geometry">
+            <mxPoint x="0.0" y="-10.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" style="edgeStyle=none;rounded=0;html=1;endArrow=diamondThin;endFill=1;endSize=16;exitX=1.00000;exitY=0.58824;exitPerimeter=0;entryX=0.00000;entryY=0.40000;entryPerimeter=0;" edge="1" parent="1" source="SiparisDetayi" target="Siparis">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9_0" value="1..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=none;" vertex="1" connectable="0" parent="e9">
+          <mxGeometry x="-0.7538" relative="1" as="geometry">
+            <mxPoint x="0.0" y="-10.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9_1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=none;" vertex="1" connectable="0" parent="e9">
+          <mxGeometry x="0.6000" relative="1" as="geometry">
+            <mxPoint x="0.0" y="-10.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9_2" value="detaylar" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=none;" vertex="1" connectable="0" parent="e9">
+          <mxGeometry x="-0.0769" relative="1" as="geometry">
+            <mxPoint x="0.0" y="14.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" style="edgeStyle=none;rounded=0;html=1;endArrow=open;endSize=10;exitX=0.00000;exitY=0.50725;exitPerimeter=0;entryX=1.00000;entryY=0.28000;entryPerimeter=0;" edge="1" parent="1" source="Odeme" target="Siparis">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10_0" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=none;" vertex="1" connectable="0" parent="e10">
+          <mxGeometry x="-0.7000" relative="1" as="geometry">
+            <mxPoint x="0.0" y="-10.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10_1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=none;" vertex="1" connectable="0" parent="e10">
+          <mxGeometry x="0.7667" relative="1" as="geometry">
+            <mxPoint x="0.0" y="-10.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10_2" value="siparis_id" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=none;" vertex="1" connectable="0" parent="e10">
+          <mxGeometry x="0.0000" relative="1" as="geometry">
+            <mxPoint x="0.0" y="14.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" style="edgeStyle=none;rounded=0;html=1;endArrow=open;endSize=10;dashed=1;exitX=0.00000;exitY=0.50218;exitPerimeter=0;entryX=1.00000;entryY=0.49669;entryPerimeter=0;" edge="1" parent="1" source="VeriTabani" target="paket">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11_0" value="«use»" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=none;" vertex="1" connectable="0" parent="e11">
+          <mxGeometry x="0.0000" relative="1" as="geometry">
+            <mxPoint x="0.0" y="-10.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
