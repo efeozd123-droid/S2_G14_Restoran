@@ -1,13 +1,26 @@
 
 
+import importlib
+
 import customtkinter as ctk
 
 from gui.ana_panel import AnaPanel
 from gui.masalar import MasalarEkrani
-from gui.menu_yonetimi import MenuYonetimiEkrani
-from gui.odemeler import OdemelerEkrani
-from gui.siparisler import SiparislerEkrani
 from gui.tema import RENKLER, temayi_uygula, yazi
+from gui.yapim_asamasinda import YapimAsamasinda
+
+
+def ekrani_yukle(modul_adi, sinif_adi):
+    """Ekran dosyası yoksa ya da açılamıyorsa (None, neden) döner; uygulama yine açılır."""
+    try:
+        return getattr(importlib.import_module(modul_adi), sinif_adi), None
+    except Exception as hata:  # eksik dosya, eksik back end sınıfı vb.
+        return None, f"{modul_adi}: {hata}"
+
+
+SiparislerEkrani, _siparis_neden = ekrani_yukle("gui.siparisler", "SiparislerEkrani")
+MenuYonetimiEkrani, _menu_neden = ekrani_yukle("gui.menu_yonetimi", "MenuYonetimiEkrani")
+OdemelerEkrani, _odeme_neden = ekrani_yukle("gui.odemeler", "OdemelerEkrani")
 
 MODULLER = [
     {"anahtar": "ana_panel", "baslik": "Ana Panel", "sinif": AnaPanel},
@@ -19,19 +32,20 @@ MODULLER = [
                        "Masaya sipariş açma"],
     },
     {
-        "anahtar": "siparisler", "baslik": "Siparişler", "sinif": SiparislerEkrani,
+        "anahtar": "siparisler", "baslik": "Siparişler", "sinif": SiparislerEkrani, "neden": _siparis_neden,
         "aciklama": "Sipariş oluşturma, geçmiş ve hazırlık durumu.",
         "ozellikler": ["Açık ve kapanmış siparişlerin listesi",
                        "Siparişe menüden ürün ekleme ve çıkarma",
                        "Sipariş durumunu güncelleme; ödeme ekranında hesabı kapatma"],
     },
     {
-        "anahtar": "menu", "baslik": "Menü", "sinif": MenuYonetimiEkrani,
+        "anahtar": "menu", "baslik": "Menü", "sinif": MenuYonetimiEkrani, "neden": _menu_neden,
         "aciklama": "Menüdeki yemek ve içecekler.",
         "ozellikler": ["Kategoriye göre ürün listesi",
                        "Ürün ekleme, fiyat güncelleme ve silme"],
     },
-    {"anahtar": "odemeler", "baslik": "Hesap ve Ödeme", "sinif": OdemelerEkrani},
+    {"anahtar": "odemeler", "baslik": "Hesap ve Ödeme", "sinif": OdemelerEkrani,
+     "neden": _odeme_neden},
 ]
 
 
@@ -96,7 +110,7 @@ class AnaPencere(ctk.CTk):
         if self.aktif_sayfa is not None:
             self.aktif_sayfa.destroy()
 
-        self.aktif_sayfa = modul["sinif"](self.icerik, self)
+        self.aktif_sayfa = self._sayfayi_kur(modul)
         self.aktif_sayfa.pack(fill="both", expand=True)
 
         for a, dugme in self.menu_dugmeleri.items():
@@ -107,8 +121,24 @@ class AnaPencere(ctk.CTk):
                 font=yazi(14, secili),
             )
 
+    def _sayfayi_kur(self, modul):
+        """Ekranı kurar; ekran dosyası eksikse ya da kurulurken hata verirse
+        "yapım aşamasında" sayfasını gösterir, böylece uygulama çökmez."""
+        if modul["sinif"] is None:
+            return YapimAsamasinda(self.icerik, self, modul)
+        try:
+            return modul["sinif"](self.icerik, self)
+        except Exception as hata:
+            for cocuk in self.icerik.winfo_children():
+                cocuk.destroy()
+            return YapimAsamasinda(self.icerik, self, {**modul, "neden": str(hata)})
+
     def _pencereyi_kapat(self):
         """Varsa veri tabanı bağlantısını kapatıp uygulamadan çıkar."""
-        if self.vt is not None:
-            self.vt.baglantiyi_kapat()
+        kapat = getattr(self.vt, "baglantiyi_kapat", None)
+        if callable(kapat):
+            try:
+                kapat()
+            except Exception:
+                pass
         self.destroy()
