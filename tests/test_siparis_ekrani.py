@@ -22,7 +22,8 @@ def setUpModule():
 
 
 def tearDownModule():
-    PENCERE.update()
+    for islem in PENCERE.tk.call("after", "info"):
+        PENCERE.after_cancel(islem)
     PENCERE.destroy()
 
 

@@ -22,7 +22,8 @@ class MenuEkraniTestleri(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
-        cls.pencere.update()
+        for islem in cls.pencere.tk.call("after", "info"):
+            cls.pencere.after_cancel(islem)
         cls.pencere.destroy()
 
     def setUp(self):
